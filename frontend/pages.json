@@ -1,0 +1,66 @@
+﻿{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "每日上上签"
+      }
+    },
+    {
+      "path": "pages/draw/draw",
+      "style": {
+        "navigationBarTitleText": "抽签",
+        "navigationStyle": "custom",
+        "disableScroll": true
+      }
+    },
+    {
+      "path": "pages/result/result",
+      "style": {
+        "navigationBarTitleText": "签文结果"
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    },
+    {
+      "path": "pages/calendar/index",
+      "style": {
+        "navigationBarTitleText": "灵签日历"
+      }
+    },
+    {
+      "path": "pages/collection/index",
+      "style": {
+        "navigationBarTitleText": "灵签图鉴"
+      }
+    },
+    {
+      "path": "pages/sign-detail/index",
+      "style": {
+        "navigationBarTitleText": "签文详情"
+      }
+    },
+    {
+      "path": "pages/ai-explain/index",
+      "style": {
+        "navigationBarTitleText": "AI解读"
+      }
+    },
+    {
+      "path": "pages/points-recharge/index",
+      "style": {
+        "navigationBarTitleText": "福缘中心"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "每日上上签",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F5F7FB"
+  }
+}

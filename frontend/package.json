@@ -1,0 +1,14 @@
+﻿{
+  "name": "daily-fortune-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:h5": "uni",
+    "build:h5": "uni build -p h5"
+  },
+  "dependencies": {
+    "@dcloudio/uni-ui": "^1.5.6",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.38"
+  }
+}

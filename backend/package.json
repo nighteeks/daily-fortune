@@ -1,0 +1,27 @@
+{
+  "name": "daily-fortune-backend",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "migrate": "node scripts/run-sql.js migrations/20260305_init_fortune_schema.sql",
+    "seed:mvp": "node scripts/run-sql.js seeds/20260307_seed_mvp_signs.sql",
+    "test:smoke": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "ali-oss": "^6.23.0",
+    "canvas": "^3.2.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.1.1",
+    "pg": "^8.12.0",
+    "redis": "^4.7.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
