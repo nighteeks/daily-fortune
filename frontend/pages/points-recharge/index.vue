@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <view class="page">
     <view class="balance-card">
       <text class="balance-label">当前福缘</text>

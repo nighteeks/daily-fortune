@@ -1,7 +1,22 @@
-﻿{
+{
   "name": "每日灵签",
   "appid": "__UNI__DAILY_FORTUNE__",
+  "vueVersion": "3",
   "description": "每日灵签应用",
   "versionName": "1.0.0",
-  "versionCode": "100"
+  "versionCode": "100",
+  "h5": {
+    "title": "每日上上签",
+    "router": {
+      "mode": "hash",
+      "base": "/"
+    }
+  },
+  "mp-weixin": {
+    "appid": "touristappid",
+    "setting": {
+      "urlCheck": false
+    },
+    "usingComponents": true
+  }
 }

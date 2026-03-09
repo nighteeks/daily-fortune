@@ -1,10 +1,9 @@
-﻿<template>
-  <view>
-    <slot />
-  </view>
-</template>
-
-<script setup>
+<script>
+export default {
+  onLaunch() {},
+  onShow() {},
+  onHide() {}
+};
 </script>
 
 <style>

@@ -1,1 +1,1 @@
-﻿export const isLoggedIn = (state) => Boolean(state.token)
+export const isLoggedIn = (state) => Boolean(state.token)

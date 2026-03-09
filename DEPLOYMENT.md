@@ -1,4 +1,4 @@
-# Deployment Guide
+﻿# Deployment Guide
 
 ## 1) Prerequisites
 
@@ -6,42 +6,40 @@
 - npm 9+
 - PostgreSQL 16+
 - Redis 7+
-- Optional: Docker Desktop (for quick local infra)
+- Optional: Docker Desktop
 
 ## 2) Prepare env files
 
-1. Copy root env template for reference:
+1. Generate root reference env (contains frontend + backend keys):
 
 ```powershell
 Copy-Item .env.example .env.local
 ```
 
-2. Backend runtime env (required):
+2. Generate backend runtime env (required):
 
 ```powershell
 Copy-Item backend/.env.example backend/.env
 ```
 
-3. Update at least:
+3. Update critical variables before production deploy:
 
 - `JWT_SECRET`
 - `DATABASE_URL`
 - `REDIS_URL`
 - `PUBLIC_BASE_URL`
-- Production should set `ENABLE_MOCK_RECHARGE=false`
+- `CORS_ORIGIN`
+- `ENABLE_MOCK_RECHARGE=false`
 
 ## 3) Start infrastructure
 
-Using Docker Compose from project root:
+Use Docker Compose in project root:
 
 ```powershell
 docker compose up -d
 ```
 
-This starts:
-
-- PostgreSQL on `localhost:5432`
-- Redis on `localhost:6379`
+This starts PostgreSQL (`5432`) and Redis (`6379`).
 
 ## 4) Install dependencies
 
@@ -54,10 +52,20 @@ npm install
 
 ## 5) Initialize database
 
+### Option A: MVP baseline seed
+
 ```powershell
 cd backend
 npm run migrate
 npm run seed:mvp
+```
+
+### Option B: import excel-converted full materials
+
+```powershell
+cd backend
+npm run migrate
+node scripts/run-sql.js seeds/20260309_seed_materials_from_excel.sql
 ```
 
 ## 6) Start backend
@@ -73,12 +81,19 @@ Health check:
 curl http://localhost:3000/health
 ```
 
-## 7) Frontend deployment options
+## 7) Run smoke test (recommended before tagging/deploying)
 
-### Option A: HBuilderX (recommended for uni-app)
+```powershell
+cd backend
+npm run test:smoke
+```
+
+## 8) Build/deploy frontend
+
+### Option A: HBuilderX (recommended)
 
 - Open `frontend` in HBuilderX
-- Build and publish to target platform (H5 / WeChat mini program / App)
+- Build to target platform (H5 / WeChat mini-program / App)
 
 ### Option B: CLI (H5)
 
@@ -88,21 +103,25 @@ $env:UNI_APP_API_BASE_URL="http://your-backend-host:3000"
 npm run build:h5
 ```
 
-Deploy the generated H5 static assets to your web server/CDN.
+Deploy generated H5 static assets to your web server/CDN.
 
-## 8) Smoke test (backend)
+## 9) Release tag and rollback
 
-After backend starts and DB is initialized:
+Create tag:
 
 ```powershell
-cd backend
-npm run test:smoke
+git tag v0.1-mvp-pass-smoke
 ```
 
-## 9) Rollback with Git tag
+Push commit and tag:
+
+```powershell
+git push origin <branch>
+git push origin v0.1-mvp-pass-smoke
+```
+
+Rollback by tag:
 
 ```powershell
 git switch -c rollback/v0.1-mvp-pass-smoke tags/v0.1-mvp-pass-smoke
 ```
-
-Use this branch to redeploy a known-good baseline.

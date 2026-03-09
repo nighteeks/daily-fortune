@@ -1,7 +1,8 @@
-﻿{
+{
   "pages": [
     {
       "path": "pages/index/index",
+      "aliasPath": "/",
       "style": {
         "navigationBarTitleText": "每日上上签"
       }

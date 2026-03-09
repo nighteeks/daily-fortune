@@ -19,7 +19,7 @@
     <view class="grid-wrap">
       <view
         v-for="item in signItems"
-        :key="item.sign_id || item.sign_number"
+        :key="item.sign_id"
         class="sign-card"
         :class="{ locked: !item.obtained }"
         @tap="handleCardTap(item)"

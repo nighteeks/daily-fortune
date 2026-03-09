@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <view class="page">
     <view class="profile-card">
       <view class="avatar">{{ avatarText }}</view>

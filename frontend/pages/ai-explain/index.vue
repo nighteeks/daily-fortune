@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <view class="page">
     <view class="header">
       <text class="title">AI解读中心</text>

@@ -1,1 +1,1 @@
-﻿export const unwrapResponse = (res) => res?.data || null
+export const unwrapResponse = (res) => res?.data || null

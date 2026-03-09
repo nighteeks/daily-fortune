@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <view class="page">
     <view class="result-card">
       <text class="meta">第{{ sign.sign_number }}签 · {{ sign.level }}</text>
